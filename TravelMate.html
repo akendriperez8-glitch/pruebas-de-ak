@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>TravelMate · Descubre República Dominicana</title>
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (íconos minimalistas) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0B132B;
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo, .btn {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Glassmorphism navbar */
+    .glass-nav {
+      background: rgba(11, 19, 43, 0.7);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(30, 144, 255, 0.25);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.4);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1E90FF, #40E0D0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #40E0D0;
+    }
+
+    .btn {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(30, 144, 255, 0.15);
+      color: white;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+      border: 1px solid rgba(30, 144, 255, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: #1E90FF;
+      border: none;
+      box-shadow: 0 10px 20px -8px #1E90FF;
+      color: white;
+    }
+
+    .btn-gold {
+      background: #FFD700;
+      color: #0B132B;
+      border: none;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* Hero tropical */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      background: radial-gradient(circle at 30% 10%, #1a2b4c, #0B132B);
+      border-radius: 60px;
+      margin: 2rem auto;
+      padding: 3rem 2rem;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #40E0D0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.7), 0 0 0 2px rgba(30,144,255,0.3);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Tarjetas neumórficas */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: #112240;
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 8px 8px 16px #070e1f, -4px -4px 12px rgba(30,144,255,0.15);
+      transition: transform 0.3s;
+      border: 1px solid rgba(64, 224, 208, 0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 20px;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .accent-icon {
+      color: #1E90FF;
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Chatbot simulación */
+    .chat-bot {
+      background: #0a1427;
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid #1E90FF;
+      box-shadow: 0 0 30px rgba(30,144,255,0.2);
+    }
+
+    .chat-bubble {
+      background: #1E90FF;
+      padding: 0.8rem 1.2rem;
+      border-radius: 20px 20px 20px 4px;
+      margin: 1rem 0;
+      width: fit-content;
+      max-width: 80%;
+    }
+
+    .user-bubble {
+      background: #40E0D0;
+      color: #0B132B;
+      margin-left: auto;
+      border-radius: 20px 20px 4px 20px;
+    }
+
+    /* login/profile inline */
+    .profile-card {
+      background: #0f1a30;
+      border-radius: 30px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .map-container {
+      background: #10213b;
+      border-radius: 30px;
+      padding: 1rem;
+      margin: 2rem 0;
+      border: 1px solid #FFD700;
+    }
+
+    footer {
+      background: #070e1b;
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid #1E90FF;
+    }
+
+    .social i {
+      font-size: 1.6rem;
+      margin: 0 0.8rem;
+      color: #aaa;
+      transition: 0.2s;
+    }
+
+    .social i:hover {
+      color: #FFD700;
+      transform: scale(1.2);
+    }
+
+    input, textarea {
+      background: #0B132B;
+      border: 1px solid #1E90FF;
+      border-radius: 20px;
+      padding: 0.8rem;
+      color: white;
+      width: 100%;
+      margin: 0.5rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .glass-nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Glassmorphism Nav -->
+  <nav class="glass-nav">
+    <div class="logo">TravelMate</div>
+    <div class="nav-links">
+      <a href="#">Inicio</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#funcionalidades">App</a>
+      <a href="#contacto">Contacto</a>
+      <button class="btn" onclick="document.getElementById('login-section').scrollIntoView({behavior:'smooth'})"><i class="fas fa-user"></i> Perfil</button>
+    </div>
+  </nav>
+
+  <!-- Hero Principal -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Descubre la República Dominicana como nunca antes</h1>
+      <p style="font-size: 1.2rem; margin: 1rem 0; color: #ccc;">Tu compañero de viaje inteligente: itinerarios, mapa interactivo y guías locales.</p>
+      <div class="button-group">
+        <a href="https://apps.apple.com" target="_blank" class="btn"><i class="fab fa-apple"></i> App Store</a>
+        <a href="https://play.google.com" target="_blank" class="btn"><i class="fab fa-google-play"></i> Play Store</a>
+        <a href="mailto:hola@travelmate.do?subject=Consulta%20TravelMate" class="btn btn-gold"><i class="fas fa-envelope"></i> Enviar correo</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.pexels.com/photos/1450360/pexels-photo-1450360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Playa tropical dominicana Punta Cana">
+    </div>
+  </section>
+
+  <!-- Descripción breve -->
+  <section style="text-align: center;">
+    <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto; color: #e0e0e0;">
+      TravelMate es la primera aplicación diseñada para explorar la República Dominicana de forma inteligente, conectando viajeros con destinos auténticos y experiencias únicas.
+    </p>
+  </section>
+
+  <!-- Destinos destacados -->
+  <section id="destinos">
+    <h2 style="color: #40E0D0; margin-bottom: 2rem;">🌴 Destinos destacados</h2>
+    <div class="card-grid">
+      <div class="card"><img src="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Punta Cana"><h3>Punta Cana</h3><p>Playas infinitas y resorts.</p></div>
+      <div class="card"><img src="https://images.pexels.com/photos/2789328/pexels-photo-2789328.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Santo Domingo"><h3>Santo Domingo</h3><p>Zona Colonial histórica.</p></div>
+      <div class="card"><img src="https://images.pexels.com/photos/11576536/pexels-photo-11576536.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Samaná"><h3>Samaná</h3><p>Bahías y cascadas.</p></div>
+      <div class="card"><img src="https://images.pexels.com/photos/6742215/pexels-photo-6742215.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Puerto Plata"><h3>Puerto Plata</h3><p>Teleférico y montañas.</p></div>
+    </div>
+  </section>
+
+  <!-- Funcionalidades -->
+  <section id="funcionalidades">
+    <h2 style="color: #FFD700;">⚡ Funcionalidades</h2>
+    <div class="card-grid">
+      <div class="card"><i class="fas fa-map-marked-alt accent-icon"></i><h3>Mapa Interactivo</h3><p>31 provincias con destinos.</p></div>
+      <div class="card"><i class="fas fa-route accent-icon"></i><h3>Itinerarios Inteligentes</h3></div>
+      <div class="card"><i class="fas fa-robot accent-icon"></i><h3>Chatbot Turístico</h3></div>
+      <div class="card"><i class="fas fa-user-friends accent-icon"></i><h3>Guías Locales</h3></div>
+      <div class="card"><i class="fas fa-suitcase accent-icon"></i><h3>Lista de Viaje</h3></div>
+      <div class="card"><i class="fas fa-users accent-icon"></i><h3>Comunidad TravelMate</h3></div>
+    </div>
+  </section>
+
+  <!-- Mapa interactivo simulado -->
+  <section>
+    <div class="map-container">
+      <h3><i class="fas fa-map-pin" style="color:#1E90FF;"></i> Mapa interactivo · 31 provincias</h3>
+      <p style="margin:1rem 0;">📍 Punta Cana · Samaná · Santo Domingo · Jarabacoa · La Romana · Puerto Plata</p>
+      <div style="background: #1e2b47; height: 180px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #FFD700;">
+        <i class="fas fa-map" style="font-size: 3rem;"></i> <span style="margin-left:1rem;">Explora todas las provincias</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot turístico -->
+  <section>
+    <div class="chat-bot">
+      <h3><i class="fas fa-comment-dots"></i> Bot guía TravelMate</h3>
+      <div class="chat-bubble">¿Qué hacer en Santiago?</div>
+      <div class="chat-bubble user-bubble">¡Visita el Monumento a los Héroes, Centro León y prueba el mejor tabaco!</div>
+      <div class="chat-bubble">Recomiéndame cascadas en Jarabacoa</div>
+      <div class="chat-bubble user-bubble">Salto de Jimenoa y Baiguate, perfecto para rafting.</div>
+    </div>
+  </section>
+
+  <!-- Login y Perfil de usuario -->
+  <section id="login-section">
+    <h2 style="color:#40E0D0;">🔐 Perfil de viajero</h2>
+    <div class="profile-card">
+      <div style="flex:1;">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Avatar" style="border-radius:50%; width:90px; border:3px solid #FFD700;">
+        <h4>Maria Rodríguez</h4>
+        <p>Itinerarios guardados: 4 · Viajes: 7</p>
+        <p><i class="fas fa-heart" style="color:#FFD700;"></i> Lista de deseos: Samaná, Bahía de las Águilas</p>
+        <button class="btn" style="margin-top:1rem;">Editar perfil</button>
+      </div>
+      <div style="flex:2; background:#0B132B; border-radius:20px; padding:1rem;">
+        <p><strong>Historial reciente:</strong> Punta Cana 2025, Santo Domingo 2024</p>
+        <p>Preferencias: playa, cultura, aventura.</p>
+      </div>
+    </div>
+    <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+      <input placeholder="Correo electrónico" style="flex:1;">
+      <input type="password" placeholder="Contraseña" style="flex:1;">
+      <button class="btn btn-primary">Iniciar sesión</button>
+    </div>
+  </section>
+
+  <!-- Contacto funcional -->
+  <section id="contacto">
+    <h2>📬 Contacto</h2>
+    <form style="max-width:600px; margin:2rem auto;">
+      <input type="text" placeholder="Nombre" required>
+      <input type="email" placeholder="Email" required>
+      <textarea rows="4" placeholder="Mensaje"></textarea>
+      <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Enviar mensaje</button>
+    </form>
+    <div style="text-align:center; margin:2rem 0;">
+      <p><i class="fas fa-envelope"></i> hola@travelmate.do</p>
+      <p><i class="fab fa-whatsapp"></i> +1 (829) 784-4029</p>
+      <p>Santo Domingo, RD</p>
+      <a href="mailto:hola@travelmate.do" class="btn"><i class="fas fa-paper-plane"></i> Abrir Gmail</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <p style="color:#aaa; margin-top:1rem;">© 2025 TravelMate · Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Pequeño script para animaciones suaves y funcionalidad extra -->
+  <script>
+    // Simulación de envío de formulario
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('¡Mensaje enviado! (simulación funcional)');
+    });
+    // Scroll suave para enlaces internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
